@@ -51,8 +51,12 @@
       slot.setAttribute('aria-hidden', String(!on));
     });
 
+    // 一個進度按鈕可以對應多個步驟：data-steps="1,2"
     dots.forEach(function (dot, k) {
-      const on = k === i;
+      const range = dot.dataset.steps
+        ? dot.dataset.steps.split(',').map(Number)
+        : [Number(dot.dataset.target)];
+      const on = range.indexOf(i) !== -1;
       dot.classList.toggle('is-active', on);
       if (on) {
         dot.setAttribute('aria-current', 'step');
