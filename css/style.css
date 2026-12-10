@@ -602,3 +602,47 @@ a {
     max-height: 40svh;
   }
 }
+
+/* ============================================================
+   新增：同一題共用一個背景色（由 js/main.js 設定 data-q）
+   刻意避開紫、綠，以免被讀成女女或男男
+   ============================================================ */
+.story {
+  --story-bg: #ffffff;
+  background-color: var(--story-bg);
+  /* 讓背景色延伸到整個視窗寬度 */
+  box-shadow: 0 0 0 100vmax var(--story-bg);
+  clip-path: inset(0 -100vmax);
+  transition: background-color 0.6s ease, box-shadow 0.6s ease;
+}
+
+.story[data-q="1"] {
+  --story-bg: #f6f1e8; /* Q2：淺米色 */
+}
+
+.story[data-q="2"] {
+  --story-bg: #eaf0f4; /* Q3：淺灰藍 */
+}
+
+/* 子標題：1/2、2/2 */
+.part {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 767px) {
+  .graphic {
+    background: var(--story-bg);
+    transition: background-color 0.6s ease;
+  }
+}
+/* Datawrapper 圖表外框留白，避免貼邊 */
+.chart-frame--auto {
+  padding: 16px 20px;
+  background: #ffffff;
+}
+/* Hero 副標：加寬，並讓每行長度平均，避免最後一行只剩一兩個字 */
+.hero-sub {
+  max-width: 36em;
+  text-wrap: balance;
+}

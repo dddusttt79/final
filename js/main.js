@@ -28,6 +28,7 @@
   const steps = Array.from(document.querySelectorAll('.step'));
   const slots = Array.from(document.querySelectorAll('.chart-slot'));
   const dots = Array.from(document.querySelectorAll('.progress-dot'));
+  const story = document.querySelector('.story');
 
   if (!steps.length || !slots.length) return;
 
@@ -57,6 +58,8 @@
         ? dot.dataset.steps.split(',').map(Number)
         : [Number(dot.dataset.target)];
       const on = range.indexOf(i) !== -1;
+      // 同一題共用背景色：把目前是第幾題寫到 .story 的 data-q
+      if (on && story) story.setAttribute('data-q', String(k));
       dot.classList.toggle('is-active', on);
       if (on) {
         dot.setAttribute('aria-current', 'step');
