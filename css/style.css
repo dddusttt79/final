@@ -11,9 +11,9 @@
   --ink: #1f2328;
   --ink-soft: #5b636d;
   --bg: #ffffff;
-  --bg-alt: #f5f6f8;
-  --line: #d8dde3;
-  --accent: #d9480f;
+  --bg-alt: #f3f1fa;
+  --line: #e2dfee;
+  --accent: #4B3FAE;
   --radius: 10px;
   --max-text: 680px;
   --font: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
@@ -617,11 +617,11 @@ a {
 }
 
 .story[data-q="1"] {
-  --story-bg: #f6f1e8; /* Q2：淺米色 */
+  --story-bg: #f3f1fa; /* Q2：淺米色 */
 }
 
 .story[data-q="2"] {
-  --story-bg: #eaf0f4; /* Q3：淺灰藍 */
+  --story-bg: #eef6f2; /* Q3：淺灰藍 */
 }
 
 /* 子標題：1/2、2/2 */
