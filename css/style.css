@@ -646,3 +646,97 @@ a {
   max-width: 36em;
   text-wrap: balance;
 }
+
+/* ============================================================
+   新增：封面人形方陣（hero.js 產生 100 對小人）
+   ============================================================ */
+.hero--grid {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景方陣：10 × 10，淡淡地鋪在文字後面 */
+.hero-grid {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(94vw, 980px);
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  row-gap: clamp(10px, 2.2vh, 26px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-pair {
+  display: flex;
+  justify-content: center;
+  gap: 12%;
+  opacity: 0;
+  animation: pair-in 0.5s ease forwards;
+}
+
+/* 一個人：圓頭＋圓角身體 */
+.hero-pair i {
+  position: relative;
+  display: block;
+  width: 22%;
+  aspect-ratio: 1 / 2.4;
+}
+
+.hero-pair i::before,
+.hero-pair i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: currentColor;
+}
+
+.hero-pair i::before {          /* 頭 */
+  top: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.hero-pair i::after {           /* 身體 */
+  top: 46%;
+  bottom: 0;
+  border-radius: 40% 40% 30% 30%;
+}
+
+.hero-pair.is-ff { color: #5B4FC4; }
+.hero-pair.is-mm { color: #22A07E; }
+
+@keyframes pair-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 0.22; transform: none; }   /* ← 背景濃淡：數字越大越明顯 */
+}
+
+/* 文字疊在方陣上面 */
+.hero--grid > :not(.hero-grid) {
+  position: relative;
+  z-index: 1;
+}
+
+/* 文字後面加一層柔和的底色，讓字在小人上面也清楚 */
+.hero--grid .hero-title,
+.hero--grid .hero-sub,
+.hero--grid .hero-kicker {
+  text-shadow: 0 0 12px var(--bg-alt), 0 0 4px var(--bg-alt);
+}
+
+@media (max-width: 767px) {
+  .hero-grid {
+    width: 96vw;
+    row-gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-pair {
+    animation: none;
+    opacity: 0.22;
+  }
+}

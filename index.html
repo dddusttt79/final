@@ -33,11 +33,14 @@
   <!-- ============================================================
        ① Hero｜Hook
        ============================================================ -->
-  <header class="hero">
+    <header class="hero hero--grid">
+    <!-- 背景人形方陣：由 js/hero.js 產生，螢幕報讀軟體略過 -->
+    <div class="hero-grid" aria-hidden="true"></div>
+
     <p class="hero-kicker">視覺設計期末專題｜臺灣同婚登記七年觀察</p>
-    <p class="hero-number">69%</p>
+    <p class="hero-number"><span class="hero-count">69</span>%</p>
     <h1 class="hero-title">同婚的主角，是她們</h1>
-    <p class="hero-sub">108 至 114 年，共 19,368 對同性伴侶完成結婚登記，其中近七成是女女。她們在哪裡登記？婚姻的走向，又和異性婚姻一樣嗎？</p>
+    <p class="hero-sub">108 至 114 年，共 19,368 對同性伴侶完成結婚登記，其中近七成是女女。<br>她們在哪裡登記？婚姻的走向，又和異性婚姻一樣嗎？</p>
     <a class="scroll-cue" href="#setting">往下捲動 ↓</a>
   </header>
 
@@ -159,7 +162,7 @@
           <div class="step-card">
             <p class="label">Q2｜比較差異 <span class="part">1/2：總覽</span></p>
             <h2>結婚登記 69% 是她們，終止登記 74% 也是她們</h2>
-            <p>把七年來的同婚縮小成 100 對：女女 69 對、男男 31 對。其中已終止結婚的（淡色、分開站的人形），女女有 16 對、男男有 6 對。</p>
+            <p>把七年來的同婚縮小成 100 對：女女 69 對、男男 31 對。其中已終止結婚的（灰底、淡色分開站的人形），女女有 16 對、男男有 6 對。</p>
             <p>換算成累計離結比（累計終止結婚 ÷ 累計結婚），女女是 23.2%，男男是 18.4%。</p>
             <p class="transition">這個差距是一開始就存在，還是逐年形成的？下一張圖，看它怎麼一年一年拉開。</p>
           </div>
@@ -259,5 +262,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/hero.js"></script>
 </body>
 </html>
